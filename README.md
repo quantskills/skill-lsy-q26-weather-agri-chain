@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # skill-weather-agri-chain
 
 量枢院（QuantSkills）本期任务交付：**天气—农产品链是否带来超出季节性、价格与已知供需的独立交易信息**。
@@ -75,3 +77,14 @@ $PY scripts/robustness.py           # FDR / 滚动 / 逐年 IC
 - 期货模拟赛未连接账户，报告 §9 逐条声明等价回放范围
 - 成本口径为常规假设（单边约 3.5bp），非模拟赛实测
 - 提交前复测：日线/库存接口返回空，数据以 2025-11-17 快照为准，复跑前先探接口
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：PandaData DCE soybean meal (M) daily futures, basis, and inventory Parquet panels combined with Open-Meteo reanalysis and archived weather forecasts (`data/`).
+- **核心假设**：Production-weighted IL/IA/NE/MN weather indices proxy key US soybean supply shocks and forecast release timestamps precede DCE decision points.
+- **关键参数**：Regional weights (`config/regions.yaml`), forecast lead/lag horizons (1d/5d/20d), FDR significance cutoffs, and baseline model specifications.
+- **适用限制**：Monthly holding horizons lack statistical power in the available archived forecast span; results do not cover South American crop seasons or shipping disruptions.
+- **风险边界**：Alternative-data research validation only; unconfirmed or negative OOS findings highlight overfitting risks and are not trading recommendations.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **林木茂盛🌳** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。

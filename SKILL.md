@@ -1,10 +1,45 @@
 ---
-name: weather-agri-chain
-description: 用美豆带（IL/IA/NE/MN）降水与温度异常预测 DCE 豆粕，严格对齐气象信息的发布时间与传导滞后，并与季节性、价格动量、已知供需（库存/基差）三级基线对照，检验样本外增量与失效区间。使用 PandaData 日线与库存/基差、Open-Meteo 再分析与归档预报。
-project_type: skill
-category: futures-agri
-validation_level: real-data-partial
-platform: QuantStudio (PandaData MCP + 外部气象 API)
+name: skill-lsy-q26-weather-agri-chain
+description: Test whether US Corn/Soybean Belt weather anomalies predict DCE soybean meal (M) beyond seasonality, price momentum, and inventory/basis baselines with strict release-time alignment and FDR lag scans. Use when evaluating weather alternative data for agri futures.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-lsy-q26-weather-agri-chain
+  repository_url: https://github.com/quantskills/skill-lsy-q26-weather-agri-chain
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / 林木茂盛🌳
+  catalog:
+    category: "03"
+    subcategory: 03.futures-commodity
+  workflow:
+    primary_stage: evaluation
+    workflow_stages:
+    - data-ingestion
+    - feature-engineering
+    - modeling
+    - evaluation
+  tags:
+  - agriculture
+  - weather-data
+  - soybean-meal
+  - alternative-data
+  - oos-validation
+  requires: []
+  summary_zh: 严格对齐气象发布与传导滞后，检验美豆带天气异常相对季节性、价格与供需基线对豆粕期货的样本外增量。
+  summary_en: Tests whether US Soybean Belt weather anomalies add OOS predictive power for DCE soybean meal beyond seasonality and fundamentals.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # weather-agri-chain
@@ -92,3 +127,14 @@ $PY scripts/evaluate.py --source obs    # 对照：再分析（强制滞后）
 - 只覆盖美豆带（约占全球大豆供给 1/3），巴西/阿根廷产区未纳入
 - 日线口径，日内传导与夜盘跳空不刻画
 - 若只在极端年份（如 2021 拉尼娜）有效，须标注为事件驱动而非稳定 alpha
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：PandaData DCE soybean meal (M) daily futures, basis, and inventory Parquet panels combined with Open-Meteo reanalysis and archived weather forecasts (`data/`).
+- **核心假设**：Production-weighted IL/IA/NE/MN weather indices proxy key US soybean supply shocks and forecast release timestamps precede DCE decision points.
+- **关键参数**：Regional weights (`config/regions.yaml`), forecast lead/lag horizons (1d/5d/20d), FDR significance cutoffs, and baseline model specifications.
+- **适用限制**：Monthly holding horizons lack statistical power in the available archived forecast span; results do not cover South American crop seasons or shipping disruptions.
+- **风险边界**：Alternative-data research validation only; unconfirmed or negative OOS findings highlight overfitting risks and are not trading recommendations.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **林木茂盛🌳** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
